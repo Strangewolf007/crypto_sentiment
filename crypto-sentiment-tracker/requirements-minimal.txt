@@ -1,0 +1,34 @@
+# Minimal Requirements - Faster Installation
+# This version excludes heavy ML libraries for quick setup
+
+# Core Data Science Libraries
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Data Collection & APIs
+requests>=2.31.0
+pycoingecko>=3.1.0
+newsapi-python>=0.2.7
+
+# Natural Language Processing (Lightweight)
+nltk>=3.8.1
+vaderSentiment>=3.3.2
+textblob>=0.17.1
+
+# Visualization
+plotly>=5.18.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Dashboard
+streamlit>=1.29.0
+streamlit-autorefresh>=0.0.1
+
+# Database
+sqlalchemy>=2.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+python-dateutil>=2.8.2
+pytz>=2023.3

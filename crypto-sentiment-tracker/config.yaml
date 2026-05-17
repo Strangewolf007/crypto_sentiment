@@ -1,0 +1,104 @@
+# Configuration file for Crypto Sentiment Tracker
+
+# Assets to track
+assets:
+  cryptocurrencies:
+    - bitcoin
+    - ethereum
+    - cardano
+    - solana
+    - ripple
+  stocks:
+    - AAPL
+    - TSLA
+    - MSFT
+    - GOOGL
+    - NVDA
+
+# Data collection settings
+data_collection:
+  price_update_interval: 300  # seconds (5 minutes)
+  news_update_interval: 1800  # seconds (30 minutes)
+  social_update_interval: 600  # seconds (10 minutes)
+  historical_days: 90  # days of historical data to fetch initially
+
+# News sources
+news:
+  sources:
+    - bloomberg
+    - reuters
+    - cnbc
+    - the-wall-street-journal
+  keywords:
+    - cryptocurrency
+    - bitcoin
+    - ethereum
+    - blockchain
+    - crypto market
+  max_articles_per_fetch: 100
+
+# Reddit settings
+reddit:
+  subreddits:
+    - cryptocurrency
+    - Bitcoin
+    - ethereum
+    - CryptoMarkets
+    - stocks
+  post_limit: 50
+  comment_limit: 100
+
+# Sentiment analysis
+sentiment:
+  models:
+    - vader
+    - textblob
+    # - finbert  # Disabled for faster setup (requires TensorFlow)
+  ensemble_weights:
+    vader: 0.5
+    textblob: 0.5
+    # finbert: 0.5
+  sentiment_threshold:
+    positive: 0.05
+    negative: -0.05
+
+# Prediction models
+prediction:
+  models:
+    - prophet
+    - lstm
+  train_test_split: 0.8
+  validation_split: 0.1
+  forecast_horizon: 24  # hours
+  lstm:
+    lookback_period: 60
+    epochs: 50
+    batch_size: 32
+    units: 50
+
+# Dashboard settings
+dashboard:
+  title: "Crypto & Stock Sentiment Tracker"
+  refresh_interval: 60  # seconds
+  default_asset: bitcoin
+  chart_height: 400
+  max_news_display: 10
+
+# Alerts
+alerts:
+  price_change_threshold: 5  # percentage
+  sentiment_change_threshold: 0.3
+  email_notifications: false
+  notification_email: your_email@example.com
+
+# Database
+database:
+  type: sqlite
+  path: data/crypto_sentiment.db
+  backup_interval: 86400  # seconds (24 hours)
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/app.log
